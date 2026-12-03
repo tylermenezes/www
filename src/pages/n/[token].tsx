@@ -19,7 +19,7 @@ export default function NotePage({
   const updatedAt = _updatedAt ? DateTime.fromISO(_updatedAt) : null;
 
   return (
-    <Page title={title} noIndex>
+    <Page title={title} noIndex noAi>
       <Container maxW="container.md">
         <Alert status="warning" variant="left-accent" mt={8} fontSize="md">
           <AlertIcon />

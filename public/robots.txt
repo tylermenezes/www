@@ -1,0 +1,3 @@
+# Unpublished notes: no crawlers.
+User-agent: *
+Disallow: /n/

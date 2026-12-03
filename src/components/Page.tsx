@@ -17,9 +17,15 @@ export interface PageProps {
   credits?: string;
   children: ReactNode;
   noIndex?: boolean;
+  noAi?: boolean;
 }
 
-export function Page({ title, credits, children, noIndex }: PageProps) {
+export function Page({ title, credits, children, noIndex, noAi }: PageProps) {
+  const robots = [
+    ...(noIndex ? ["noindex"] : []),
+    ...(noAi ? ["nofollow", "noarchive", "noai", "noimageai"] : []),
+  ];
+
   const bg = useColorModeValue("white", "black");
   const fg = useColorModeValue("black", "white");
   const light = useColorModeValue("gray.400", "whiteAlpha.400");
@@ -28,7 +34,8 @@ export function Page({ title, credits, children, noIndex }: PageProps) {
     <>
       <Head>
         <title>{title ? `${title} / Tyler Menezes` : "Tyler Menezes"}</title>
-        {noIndex && <meta name="robots" content="noindex" />}
+        {robots.length > 0 && <meta name="robots" content={robots.join(", ")} />}
+        {noAi && <meta name="tdm-reservation" content="1" />}
       </Head>
       <Box position="sticky" w="100%" top={0} zIndex={1000} mt={1} bg={bg}>
         <Container maxW="container.md">
