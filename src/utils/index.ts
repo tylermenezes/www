@@ -5,3 +5,4 @@ export * from './rfc';
 export * from './music';
 export * from './trip';
 export * from './note';
+export * from './useLiveNote';
