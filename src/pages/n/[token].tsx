@@ -72,7 +72,7 @@ export const getStaticProps: GetStaticProps<NoteProps> = async ({ params }) => {
 
   return {
     props: parseNote(await res.text()),
-    revalidate: 300,
+    revalidate: 15,
   };
 };
 
