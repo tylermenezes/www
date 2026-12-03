@@ -37,6 +37,31 @@ export default extendTheme(
           fontWeight: 'normal',
         },
       },
+      Table: {
+        // Chakra's default headers are small, uppercase, and use the heading font.
+        // Match the body cells instead, just bold.
+        baseStyle: {
+          th: {
+            fontFamily: 'body',
+            fontWeight: 'bold',
+            textTransform: 'none',
+            letterSpacing: 'normal',
+          },
+        },
+        variants: {
+          simple: {
+            th: { color: 'inherit' },
+          },
+          striped: {
+            th: { color: 'inherit' },
+          },
+        },
+        sizes: {
+          sm: { th: { fontSize: 'sm', lineHeight: '4' } },
+          md: { th: { fontSize: 'inherit', lineHeight: '5' } },
+          lg: { th: { fontSize: 'inherit', lineHeight: '6' } },
+        },
+      },
       Link: {
         baseStyle: {
           color: '',

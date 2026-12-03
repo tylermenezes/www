@@ -4,3 +4,4 @@ export * from './useWindowSize';
 export * from './rfc';
 export * from './music';
 export * from './trip';
+export * from './note';
