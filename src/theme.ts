@@ -26,7 +26,6 @@ export default extendTheme(
           fontFamily: 'body',
           fontSize: { base: '17px', md: '18px' },
           lineHeight: 1.6,
-          fontOpticalSizing: 'auto',
         },
         a: {
           color: props.colorMode === 'light' ? 'teal.500' : 'teal.300',
