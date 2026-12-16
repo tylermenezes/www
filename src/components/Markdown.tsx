@@ -41,9 +41,9 @@ const proseStyles = {
     lineHeight: 1.2,
     scrollMarginTop: '4rem',
   },
-  '& h2': { fontSize: '1.75rem', mt: '2.25em', mb: '0.5em' },
-  '& h3': { fontSize: '1.375rem', mt: '1.75em', mb: '0.4em' },
-  '& h4, & h5, & h6': { fontSize: '1.125rem', mt: '1.5em', mb: '0.4em' },
+  '& h2': { fontSize: '1.5rem', mt: '2em', mb: '0.5em' },
+  '& h3': { fontSize: '1.25rem', mt: '1.75em', mb: '0.4em' },
+  '& h4, & h5, & h6': { fontSize: '1.0625rem', mt: '1.5em', mb: '0.4em' },
   '& > :first-child': { mt: 0 },
 };
 

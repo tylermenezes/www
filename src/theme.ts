@@ -8,7 +8,7 @@ export default extendTheme(
       useSystemColorMode: true,
     },
     fonts: {
-      heading: `'Abril Fatface', cursive`,
+      heading: `'Source Serif 4', Georgia, serif`,
       body: `'Source Serif 4', Georgia, serif`,
       monospace: `'Ubuntu Mono', monospace`,
       mono: `'Ubuntu Mono', monospace`,
@@ -23,7 +23,7 @@ export default extendTheme(
           color: props.colorMode === 'light' ? 'black' : 'whiteAlpha.900',
           bg: props.colorMode === 'light' ? 'white' : 'black',
           fontFamily: 'body',
-          fontSize: { base: '18px', md: '20px' },
+          fontSize: { base: '17px', md: '18px' },
           lineHeight: 1.6,
           fontOpticalSizing: 'auto',
         },
@@ -35,7 +35,8 @@ export default extendTheme(
     components: {
       Heading: {
         baseStyle: {
-          fontWeight: 'normal',
+          fontWeight: 'semibold',
+          letterSpacing: '-0.01em',
         },
       },
       Table: {

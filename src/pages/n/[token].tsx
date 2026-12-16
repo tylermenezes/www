@@ -88,7 +88,7 @@ export default function NotePage({ token, note: initialNote, status: initialStat
                 <Heading
                   as="h1"
                   mb={2}
-                  fontSize={{ base: '4xl', md: '5xl', xl: '6xl' }}
+                  fontSize={{ base: '3xl', md: '4xl' }}
                   backgroundColor={bg}
                   display="inline"
                   pl={image ? 2 : 0}
@@ -96,7 +96,7 @@ export default function NotePage({ token, note: initialNote, status: initialStat
                   position="relative"
                   zIndex={500}
                   boxDecorationBreak="clone"
-                  lineHeight={1.3}
+                  lineHeight={1.2}
                 >
                   {title}
                 </Heading>
