@@ -1,6 +1,5 @@
 import { extendTheme, withDefaultColorScheme } from '@chakra-ui/react';
-import { mode } from '@chakra-ui/theme-tools';
-import type { StyleFunctionProps } from '@chakra-ui/styled-system';
+import type { StyleFunctionProps } from '@chakra-ui/react';
 
 export default extendTheme(
   {
@@ -21,8 +20,8 @@ export default extendTheme(
     styles: {
       global: (props: StyleFunctionProps) => ({
         body: {
-          color: mode('black', 'whiteAlpha.900')(props),
-          bg: mode('white', 'black')(props),
+          color: props.colorMode === 'light' ? 'black' : 'whiteAlpha.900',
+          bg: props.colorMode === 'light' ? 'white' : 'black',
           fontFamily: 'body',
           fontSize: { base: '18px', md: '20px' },
           lineHeight: 1.6,

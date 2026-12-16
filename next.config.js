@@ -1,13 +1,6 @@
 /** @type {import('next').NextConfig} */
 export default {
   reactStrictMode: true,
-  swcMinify: true,
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
-  compiler: {
-    styledComponents: true,
-  },
   async headers() {
     return [
       {
