@@ -71,7 +71,7 @@ export default function NotePage({ token, note: initialNote, status: initialStat
               </Box>
             </Box>
 
-            <Markdown content={data} />
+            <Markdown content={data} maxW="34em" />
           </>
         )}
       </Container>

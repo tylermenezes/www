@@ -66,7 +66,7 @@ export default function BlogPost({
           </Box>
         </Box>
 
-        <Markdown content={data} />
+        <Markdown content={data} maxW="34em" />
       </Container>
     </Page>
   );

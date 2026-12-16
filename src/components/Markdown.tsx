@@ -11,9 +11,25 @@ export interface MarkdownProps extends ChakraProps {
   content: string
 }
 
-export function Markdown({ content, ...props }: MarkdownProps) {
+// Spacing for long-form reading. Set here, on the wrapper, so it wins over the
+// renderer's per-element defaults (e.g. mb={2} on paragraphs).
+const proseStyles = {
+  '& p': { mb: '1em', lineHeight: 1.6 },
+  '& li': { mb: '0.5em', lineHeight: 1.6 },
+  '& ul, & ol': { mb: '1em' },
+  '& h1, & h2, & h3, & h4, & h5, & h6': {
+    lineHeight: 1.2,
+    scrollMarginTop: '4rem',
+  },
+  '& h2': { fontSize: '1.75rem', mt: '2.25em', mb: '0.5em' },
+  '& h3': { fontSize: '1.375rem', mt: '1.75em', mb: '0.4em' },
+  '& h4, & h5, & h6': { fontSize: '1.125rem', mt: '1.5em', mb: '0.4em' },
+  '& > :first-child': { mt: 0 },
+};
+
+export function Markdown({ content, sx, ...props }: MarkdownProps) {
   return (
-    <Box {...props}>
+    <Box sx={{ ...proseStyles, ...sx }} {...props}>
       <ReactMarkdown
         components={ChakraUIRenderer({
           blockquote: props => {

@@ -10,7 +10,7 @@ export default extendTheme(
     },
     fonts: {
       heading: `'Abril Fatface', cursive`,
-      body: `'Frank Ruhl Libre', serif`,
+      body: `'Source Serif 4', Georgia, serif`,
       monospace: `'Ubuntu Mono', monospace`,
       mono: `'Ubuntu Mono', monospace`,
     },
@@ -24,7 +24,9 @@ export default extendTheme(
           color: mode('black', 'whiteAlpha.900')(props),
           bg: mode('white', 'black')(props),
           fontFamily: 'body',
-          fontSize: 'lg',
+          fontSize: { base: '18px', md: '20px' },
+          lineHeight: 1.6,
+          fontOpticalSizing: 'auto',
         },
         a: {
           color: props.colorMode === 'light' ? 'teal.500' : 'teal.300',
