@@ -16,10 +16,13 @@ import {
   Text,
   Th,
   Thead,
+  Tooltip,
   Tr,
   UnorderedList,
   chakra,
+  useColorModeValue,
 } from '@chakra-ui/react';
+import { ReactNode, useEffect, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import type { Components } from 'react-markdown';
 import remarkFrontmatter from 'remark-frontmatter';
@@ -44,10 +47,58 @@ const proseStyles = {
   '& h2': { fontSize: '1.5rem', mt: '2em', mb: '0.5em' },
   '& h3': { fontSize: '1.25rem', mt: '1.75em', mb: '0.4em' },
   '& h4, & h5, & h6': { fontSize: '1.0625rem', mt: '1.5em', mb: '0.4em' },
+  '& h1': { fontFamily: 'title', fontWeight: 'normal', letterSpacing: 'normal' },
+  // Keep footnotes and their back-links clear of the sticky header.
+  '& [id^="user-content-fn"]': { scrollMarginTop: '4rem' },
   '& > :first-child': { mt: 0 },
 };
 
 const headingSizes = ['2xl', 'xl', 'lg', 'md', 'sm', 'xs'];
+
+/**
+ * A footnote reference that previews the footnote's text on hover or focus.
+ * Reads the text from the rendered footnote list, so it stays in sync with
+ * live note updates. Taps on touch screens still jump to the footnote.
+ */
+function FootnoteRef({ href, children, ...props }: { href?: string, children?: ReactNode }) {
+  const [preview, setPreview] = useState('');
+  const bg = useColorModeValue('white', 'gray.800');
+  const border = useColorModeValue('gray.300', 'whiteAlpha.300');
+  const color = useColorModeValue('black', 'whiteAlpha.900');
+
+  useEffect(() => {
+    if (!href?.startsWith('#')) return;
+    const footnote = document.getElementById(decodeURIComponent(href.slice(1)));
+    if (!footnote) return;
+    const clone = footnote.cloneNode(true) as HTMLElement;
+    clone.querySelectorAll('[data-footnote-backref]').forEach(el => el.remove());
+    setPreview(clone.textContent?.replace(/\s+/g, ' ').trim() ?? '');
+  });
+
+  return (
+    <Tooltip
+      label={<Text noOfLines={6}>{preview}</Text>}
+      isDisabled={!preview}
+      placement="top"
+      openDelay={150}
+      bg={bg}
+      color={color}
+      borderWidth="1px"
+      borderColor={border}
+      borderRadius="md"
+      boxShadow="md"
+      fontFamily="body"
+      fontSize="sm"
+      fontWeight="normal"
+      lineHeight={1.5}
+      maxW="22rem"
+      px={3}
+      py={2}
+    >
+      <Link href={href} {...props}>{children}</Link>
+    </Tooltip>
+  );
+}
 
 // Maps Markdown elements to Chakra components. Adapted from
 // chakra-ui-markdown-renderer, which imports Chakra's old per-component
@@ -67,8 +118,19 @@ const components: Components = {
       : <Code className={className} whiteSpace="break-spaces" display="block" w="full" p={2}>{children}</Code>
   ),
   pre: ({ children }) => <chakra.pre>{children}</chakra.pre>,
-  hr: () => <Divider />,
-  a: ({ node: _node, ...props }) => <Link {...props} />,
+  hr: () => (
+    <Divider
+      my="2.5em"
+      opacity={1}
+      borderColor="gray.300"
+      _dark={{ borderColor: 'whiteAlpha.400' }}
+    />
+  ),
+  a: ({ node: _node, ...props }) => (
+    'data-footnote-ref' in props
+      ? <FootnoteRef {...props} />
+      : <Link {...props} />
+  ),
   img: ({ node: _node, ...props }) => <Image {...props} />,
   ul: ({ children, depth }) => (
     <UnorderedList spacing={2} styleType={depth === 1 ? 'circle' : 'disc'} pl={4}>
@@ -80,18 +142,18 @@ const components: Components = {
       {children}
     </OrderedList>
   ),
-  li: ({ children, checked }) => {
+  li: ({ children, checked, id }) => {
     const isTask = checked !== null && checked !== undefined;
     return (
-      <ListItem listStyleType={isTask ? 'none' : 'inherit'}>
+      <ListItem id={id} listStyleType={isTask ? 'none' : 'inherit'}>
         {isTask ? <Checkbox isChecked={checked} isReadOnly>{children}</Checkbox> : children}
       </ListItem>
     );
   },
   ...Object.fromEntries([1, 2, 3, 4, 5, 6].map(level => [
     `h${level}`,
-    ({ children }: { children?: React.ReactNode }) => (
-      <Heading my={4} as={`h${level}` as 'h1'} size={headingSizes[level - 1]}>{children}</Heading>
+    ({ children, id }: { children?: ReactNode, id?: string }) => (
+      <Heading id={id} my={4} as={`h${level}` as 'h1'} size={headingSizes[level - 1]}>{children}</Heading>
     ),
   ])),
   table: ({ children }) => <Table>{children}</Table>,

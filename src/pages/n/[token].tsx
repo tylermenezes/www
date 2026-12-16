@@ -89,6 +89,9 @@ export default function NotePage({ token, note: initialNote, status: initialStat
                   as="h1"
                   mb={2}
                   fontSize={{ base: '3xl', md: '4xl' }}
+                  fontFamily="title"
+                  fontWeight="normal"
+                  letterSpacing="normal"
                   backgroundColor={bg}
                   display="inline"
                   pl={image ? 2 : 0}

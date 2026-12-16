@@ -9,6 +9,7 @@ export default extendTheme(
     },
     fonts: {
       heading: `'Source Serif 4', Georgia, serif`,
+      title: `'Abril Fatface', Georgia, serif`,
       body: `'Source Serif 4', Georgia, serif`,
       monospace: `'Ubuntu Mono', monospace`,
       mono: `'Ubuntu Mono', monospace`,
