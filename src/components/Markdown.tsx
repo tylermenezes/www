@@ -27,7 +27,7 @@ import ReactMarkdown from 'react-markdown';
 import type { Components } from 'react-markdown';
 import remarkFrontmatter from 'remark-frontmatter';
 import remarkGfm from 'remark-gfm';
-import { remarkNotesLink } from '@/remark';
+import { rehypeFootnoteSeparators, remarkNotesLink } from '@/remark';
 import config from '@/config/clientConfig';
 
 export interface MarkdownProps extends ChakraProps {
@@ -170,6 +170,7 @@ export function Markdown({ content, sx, ...props }: MarkdownProps) {
       <ReactMarkdown
         components={components}
         remarkPlugins={[remarkFrontmatter, remarkGfm, [remarkNotesLink, { prefix: config.obsidian.publicUrl }]]}
+        rehypePlugins={[rehypeFootnoteSeparators]}
         children={content}
       />
     </Box>
