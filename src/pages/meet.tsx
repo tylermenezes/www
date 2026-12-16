@@ -10,7 +10,13 @@ interface MeetPageProps {
 }
 
 export default function Meet({ trips }: MeetPageProps) {
-  const upcomingTrips = trips.filter((t) => t.upcoming || t.active);
+  const upcomingTrips = trips
+    .filter((t) => t.upcoming || t.active)
+    .sort(
+      (a, b) =>
+        DateTime.fromISO(a.startDate).toMillis() -
+        DateTime.fromISO(b.startDate).toMillis(),
+    );
   const tripStrings = upcomingTrips.map(
     (t) =>
       `${DateTime.fromISO(t.startDate).toLocaleString({ month: "short", day: "numeric" })} – ${DateTime.fromISO(t.endDate).toLocaleString(DateTime.DATE_MED)}`,
