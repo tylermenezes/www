@@ -20,9 +20,10 @@ export function useLiveNote(
   token: string,
   initialNote: Note | null,
   initialStatus: LiveNoteStatus,
-): { note: Note | null, status: LiveNoteStatus } {
+): { note: Note | null, status: LiveNoteStatus, connected: boolean } {
   const [note, setNote] = useState<Note | null>(initialNote);
   const [status, setStatus] = useState<LiveNoteStatus>(initialStatus);
+  const [connected, setConnected] = useState(false);
 
   useEffect(() => {
     setNote(initialNote);
@@ -43,6 +44,7 @@ export function useLiveNote(
 
       socket.onopen = () => {
         retryMs = 1000;
+        setConnected(true);
       };
 
       socket.onmessage = (event) => {
@@ -63,6 +65,7 @@ export function useLiveNote(
 
       socket.onclose = (event) => {
         if (stopped) return;
+        setConnected(false);
         if (event.code === EXPIRED_CLOSE_CODE) {
           setStatus('expired');
           return;
@@ -79,8 +82,9 @@ export function useLiveNote(
       stopped = true;
       clearTimeout(retryTimer);
       socket?.close();
+      setConnected(false);
     };
   }, [token, initialStatus]);
 
-  return { note, status };
+  return { note, status, connected };
 }

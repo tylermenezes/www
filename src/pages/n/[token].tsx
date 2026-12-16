@@ -1,8 +1,47 @@
 import { GetStaticProps, GetStaticPaths } from 'next';
 import { DateTime } from 'luxon';
-import { Alert, AlertIcon, Box, Container, Heading, Image, Text, useColorModeValue } from '@chakra-ui/react';
+import {
+  Alert, AlertIcon, Box, Container, Flex, Heading, Image, Spinner, Text, useColorModeValue,
+} from '@chakra-ui/react';
+import { keyframes } from '@emotion/react';
 import { Page, Markdown } from '@/components';
 import { LiveNoteStatus, Note, parseNote, useLiveNote } from '@/utils';
+
+const pulse = keyframes`
+  0% { box-shadow: 0 0 0 0 rgba(72, 187, 120, 0.7); }
+  70% { box-shadow: 0 0 0 8px rgba(72, 187, 120, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(72, 187, 120, 0); }
+`;
+
+function LiveStatus({ connected }: { connected: boolean }) {
+  const light = useColorModeValue('gray.600', 'whiteAlpha.600');
+
+  return (
+    <Flex align="center" gap={3} mt={3} color={light} fontFamily="monospace" fontSize="sm" role="status">
+      {connected ? (
+        <>
+          <Box
+            w={2.5}
+            h={2.5}
+            ml={0.5}
+            mr={0.5}
+            flexShrink={0}
+            borderRadius="full"
+            bg="green.400"
+            animation={`${pulse} 2s ease-out infinite`}
+            sx={{ '@media (prefers-reduced-motion: reduce)': { animation: 'none' } }}
+          />
+          Showing live edits from my Obsidian vault.
+        </>
+      ) : (
+        <>
+          <Spinner size="sm" speed="0.8s" flexShrink={0} />
+          Connecting to my Obsidian vault. Until then, this may be an out-of-date copy.
+        </>
+      )}
+    </Flex>
+  );
+}
 
 interface NoteProps {
   token: string
@@ -11,7 +50,7 @@ interface NoteProps {
 }
 
 export default function NotePage({ token, note: initialNote, status: initialStatus }: NoteProps) {
-  const { note, status } = useLiveNote(token, initialNote, initialStatus);
+  const { note, status, connected } = useLiveNote(token, initialNote, initialStatus);
   const {
     title,
     image,
@@ -29,9 +68,9 @@ export default function NotePage({ token, note: initialNote, status: initialStat
       <Container maxW="container.md">
         <Alert status="warning" variant="left-accent" mt={8} fontSize="md">
           <AlertIcon />
-          Unpublished note; please do not share without permission. This note is loaded live
-          from my Obsidian vault, so the contents may change at any time.
+          Unpublished note; please do not share without permission.
         </Alert>
+        {status !== 'expired' && <LiveStatus connected={connected} />}
         {status !== 'live' || !note ? (
           <Alert status="error" variant="left-accent" mt={8} fontSize="md">
             <AlertIcon />
